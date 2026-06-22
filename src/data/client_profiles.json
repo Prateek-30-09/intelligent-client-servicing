@@ -1,0 +1,66 @@
+{
+  "clients": {
+    "C001": {
+      "id": "C001",
+      "name": "Alice Johnson",
+      "email": "alice@example.com",
+      "phone": "+1-555-0101",
+      "account_status": "active",
+      "account_type": "premium",
+      "created_date": "2021-03-15",
+      "credit_limit": 50000,
+      "current_balance": 12500,
+      "transaction_history": [
+        {
+          "id": "TXN001",
+          "date": "2024-06-20",
+          "amount": 2500,
+          "description": "Service payment"
+        },
+        {
+          "id": "TXN002",
+          "date": "2024-06-15",
+          "amount": 150,
+          "description": "Monthly fee"
+        }
+      ],
+      "contact_method_preference": "email",
+      "risk_score": 15
+    },
+    "C002": {
+      "id": "C002",
+      "name": "Bob Smith",
+      "email": "bob@example.com",
+      "phone": "+1-555-0102",
+      "account_status": "active",
+      "account_type": "standard",
+      "created_date": "2022-07-22",
+      "credit_limit": 25000,
+      "current_balance": 8750,
+      "transaction_history": [
+        {
+          "id": "TXN003",
+          "date": "2024-06-19",
+          "amount": 500,
+          "description": "Payment"
+        }
+      ],
+      "contact_method_preference": "phone",
+      "risk_score": 8
+    },
+    "C003": {
+      "id": "C003",
+      "name": "Carol Davis",
+      "email": "carol@example.com",
+      "phone": "+1-555-0103",
+      "account_status": "suspended",
+      "account_type": "standard",
+      "created_date": "2020-01-10",
+      "credit_limit": 15000,
+      "current_balance": 14200,
+      "transaction_history": [],
+      "contact_method_preference": "email",
+      "risk_score": 92
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(claude-api)",
+      "Skill(claude-api:*)",
+      "Bash(ls /mnt/c/Users/vmuser/rag-conversational-engine/ 2>/dev/null || echo \"not found\")",
+      "Bash(cmd.exe /c \"dir C:\\\\Users\\\\vmuser\\\\rag-conversational-engine\")",
+      "Skill(deep-research)",
+      "Skill(deep-research:*)",
+      "Bash(touch src/__init__.py src/agents/__init__.py src/skills/__init__.py src/hooks/__init__.py src/tools/__init__.py src/data/__init__.py src/utils/__init__.py .claude/commands/__init__.py .claude/skills/__init__.py .claude/hooks/__init__.py)",
+      "Bash(git config *)",
+      "Bash(git add *)",
+      "Bash(git commit -m 'Initial MVP: Multi-agentic client servicing system *)"
+    ]
+  }
+}

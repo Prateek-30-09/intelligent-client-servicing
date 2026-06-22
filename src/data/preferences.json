@@ -1,0 +1,37 @@
+{
+  "preferences": {
+    "C001": {
+      "client_id": "C001",
+      "contact_method": "email",
+      "notification_frequency": "weekly",
+      "language": "en",
+      "receive_promotions": true,
+      "statement_format": "pdf",
+      "auto_pay_enabled": true,
+      "risk_tolerance": "low",
+      "business_mode": "B2B"
+    },
+    "C002": {
+      "client_id": "C002",
+      "contact_method": "phone",
+      "notification_frequency": "monthly",
+      "language": "en",
+      "receive_promotions": false,
+      "statement_format": "email",
+      "auto_pay_enabled": false,
+      "risk_tolerance": "medium",
+      "business_mode": "B2C"
+    },
+    "C003": {
+      "client_id": "C003",
+      "contact_method": "email",
+      "notification_frequency": "on_demand",
+      "language": "en",
+      "receive_promotions": false,
+      "statement_format": "pdf",
+      "auto_pay_enabled": false,
+      "risk_tolerance": "high",
+      "business_mode": "B2B"
+    }
+  }
+}

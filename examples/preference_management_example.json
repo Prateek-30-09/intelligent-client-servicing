@@ -1,0 +1,48 @@
+{
+  "feature": "Memory - Preference Management",
+  "description": "Store and retrieve client preferences",
+  "examples": [
+    {
+      "operation": "Get existing preference",
+      "client_id": "C001",
+      "key": "contact_method",
+      "expected_response": "email",
+      "command": "python3 src/main.py --mode memory --client_id C001 --action get --key contact_method"
+    },
+    {
+      "operation": "Set new preference",
+      "client_id": "C001",
+      "key": "notification_frequency",
+      "value": "daily",
+      "expected_response": "set",
+      "command": "python3 src/main.py --mode memory --client_id C001 --action set --key notification_frequency --value daily"
+    },
+    {
+      "operation": "Get updated preference",
+      "client_id": "C001",
+      "key": "notification_frequency",
+      "expected_response": "daily",
+      "command": "python3 src/main.py --mode memory --client_id C001 --action get --key notification_frequency"
+    },
+    {
+      "error_case": "Preference for non-existent client",
+      "client_id": "C999",
+      "key": "contact_method",
+      "expected_error": "ClientNotFoundError",
+      "command": "python3 src/main.py --mode memory --client_id C999 --action get --key contact_method"
+    }
+  ],
+  "guarantee": "Preferences are NEVER invented - only stored and retrieved",
+  "model_used": "Claude Haiku (deterministic CRUD)",
+  "persistent_state": "src/data/preferences.json",
+  "valid_preference_keys": [
+    "contact_method",
+    "notification_frequency",
+    "language",
+    "receive_promotions",
+    "statement_format",
+    "auto_pay_enabled",
+    "risk_tolerance",
+    "business_mode"
+  ]
+}

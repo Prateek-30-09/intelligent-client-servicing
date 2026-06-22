@@ -1,0 +1,57 @@
+{
+  "tickets": {
+    "T001": {
+      "id": "T001",
+      "client_id": "C001",
+      "category": "billing",
+      "issue": "Unexpected charge on account",
+      "status": "open",
+      "created_date": "2024-06-21",
+      "priority": "high",
+      "required_fields": ["client_id", "category", "issue"],
+      "escalation_threshold": 5000
+    },
+    "T002": {
+      "id": "T002",
+      "client_id": "C002",
+      "category": "account",
+      "issue": "Unable to login to portal",
+      "status": "open",
+      "created_date": "2024-06-21",
+      "priority": "medium",
+      "required_fields": ["client_id", "category", "issue"],
+      "escalation_threshold": 1000
+    },
+    "T003": {
+      "id": "T003",
+      "client_id": "C003",
+      "category": "service",
+      "issue": "Service suspension review request",
+      "status": "open",
+      "created_date": "2024-06-20",
+      "priority": "critical",
+      "required_fields": ["client_id", "category", "issue"],
+      "escalation_threshold": 15000
+    }
+  },
+  "categories": {
+    "billing": {
+      "name": "Billing Issue",
+      "resolution_sla_hours": 24,
+      "auto_resolution": true,
+      "requires_manager_approval": false
+    },
+    "account": {
+      "name": "Account Management",
+      "resolution_sla_hours": 4,
+      "auto_resolution": false,
+      "requires_manager_approval": false
+    },
+    "service": {
+      "name": "Service Related",
+      "resolution_sla_hours": 48,
+      "auto_resolution": false,
+      "requires_manager_approval": true
+    }
+  }
+}

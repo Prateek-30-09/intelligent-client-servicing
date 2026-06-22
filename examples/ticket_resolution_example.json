@@ -1,0 +1,50 @@
+{
+  "feature": "Agentic - Ticket Resolution",
+  "description": "Process support tickets with policy-driven escalation",
+  "examples": [
+    {
+      "request": "Resolve billing issue ticket",
+      "ticket_id": "T001",
+      "client_id": "C001",
+      "issue": "Unexpected charge on account",
+      "expected_outcome": "Escalation due to high amount or high-risk involvement",
+      "command": "python3 src/main.py --mode ticket --ticket_id T001"
+    },
+    {
+      "request": "Process account issue ticket",
+      "ticket_id": "T002",
+      "client_id": "C002",
+      "issue": "Unable to login to portal",
+      "expected_outcome": "May auto-resolve if policy allows",
+      "command": "python3 src/main.py --mode ticket --ticket_id T002"
+    },
+    {
+      "request": "Handle suspended account ticket",
+      "ticket_id": "T003",
+      "client_id": "C003",
+      "issue": "Service suspension review request",
+      "expected_outcome": "Mandatory escalation (account suspended, high risk)",
+      "command": "python3 src/main.py --mode ticket --ticket_id T003"
+    },
+    {
+      "error_case": "Non-existent ticket",
+      "ticket_id": "T999",
+      "expected_error": "InvalidTicketError",
+      "command": "python3 src/main.py --mode ticket --ticket_id T999"
+    }
+  ],
+  "policy_enforcement": {
+    "auto_escalation_triggers": [
+      "Account suspended",
+      "Risk score >= 80",
+      "Amount > threshold"
+    ],
+    "policy_source": "src/data/policies.json"
+  },
+  "model_used": "Claude Sonnet (policy reasoning)",
+  "data_sources": [
+    "src/data/ticket_templates.json",
+    "src/data/client_profiles.json",
+    "src/data/policies.json"
+  ]
+}

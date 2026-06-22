@@ -1,0 +1,20 @@
+{
+  "policies": {
+    "escalation": {
+      "high_risk_score": 80,
+      "high_balance_threshold": 10000,
+      "requires_manager_approval": ["suspended", "high_risk", "unusual_activity"],
+      "auto_denial_reasons": ["account_suspended", "risk_score_critical"]
+    },
+    "ticket_resolution": {
+      "auto_resolve_categories": ["billing", "general_inquiry"],
+      "require_approval_categories": ["service", "escalation"],
+      "max_auto_resolution_amount": 5000
+    },
+    "communication": {
+      "max_attempts": 3,
+      "retry_delay_minutes": 5,
+      "escalate_after_attempts": 3
+    }
+  }
+}

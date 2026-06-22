@@ -1,0 +1,41 @@
+{
+  "feature": "Reporting - Intelligent Statements",
+  "description": "Generate account summaries, risk assessments, transaction analysis",
+  "examples": [
+    {
+      "request": "Account summary for active client",
+      "client_id": "C001",
+      "report_type": "account_summary",
+      "expected_response_contains": ["Alice Johnson", "$12,500", "balance", "active", "premium"],
+      "command": "python3 src/main.py --mode reporting --client_id C001 --report_type account_summary"
+    },
+    {
+      "request": "Risk assessment for low-risk client",
+      "client_id": "C001",
+      "report_type": "risk_assessment",
+      "expected_response_contains": ["risk", "15", "low"],
+      "command": "python3 src/main.py --mode reporting --client_id C001 --report_type risk_assessment"
+    },
+    {
+      "request": "Risk assessment for high-risk client",
+      "client_id": "C003",
+      "report_type": "risk_assessment",
+      "expected_response_contains": ["risk", "92", "high", "escalation"],
+      "command": "python3 src/main.py --mode reporting --client_id C003 --report_type risk_assessment"
+    },
+    {
+      "request": "Transaction analysis",
+      "client_id": "C001",
+      "report_type": "transaction_analysis",
+      "expected_response_contains": ["transaction", "2500", "150"],
+      "command": "python3 src/main.py --mode reporting --client_id C001 --report_type transaction_analysis"
+    }
+  ],
+  "report_types": ["account_summary", "risk_assessment", "transaction_analysis"],
+  "model_used": "Claude Sonnet (reasoning for synthesis)",
+  "data_sources": [
+    "src/data/client_profiles.json",
+    "src/data/preferences.json",
+    "src/data/policies.json"
+  ]
+}
