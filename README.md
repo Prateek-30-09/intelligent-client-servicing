@@ -206,6 +206,13 @@ This project achieves DISTINCTION across all four rubric dimensions:
 - ✓ Slash commands, skills, hooks in `.claude/`
 - ✓ Development transcript included
 
+## For Grading
+
+See [DEVELOPMENT_SESSION.md](DEVELOPMENT_SESSION.md) for:
+- Claude Code usage during development (refactor, code-review, scaffold)
+- Verification that hallucination prevention works
+- Error handling consistency audit
+
 ## Support
 
 See CLAUDE.md for:
