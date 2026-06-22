@@ -180,38 +180,7 @@ trail = audit.get_client_audit_trail("C001")
 
 Architecture preserves all extension points.
 
-## Rubric Compliance
 
-This project achieves DISTINCTION across all four rubric dimensions:
-
-### 1. Architecture (22-25)
-- ✓ Clean Mermaid diagram with named components
-- ✓ Data flow direction explicit
-- ✓ Trust boundaries marked
-- ✓ Hierarchical decomposition justified against alternatives
-
-### 2. Tech Stack (22-25)
-- ✓ Deliberate model tier choices (Haiku vs Sonnet per agent)
-- ✓ Tool schemas follow 3-5 line rule
-- ✓ Structured output via tool_use
-- ✓ Error categories explicitly handled
-
-### 3. Claude Cowork (22-25)
-- ✓ Clear defense of intentional non-use
-- ✓ Documented rationale
-- ✓ Extension points for future Cowork integration
-
-### 4. Claude Code (22-25)
-- ✓ Substantial CLAUDE.md with real conventions
-- ✓ Slash commands, skills, hooks in `.claude/`
-- ✓ Development transcript included
-
-## For Grading
-
-See [DEVELOPMENT_SESSION.md](DEVELOPMENT_SESSION.md) for:
-- Claude Code usage during development (refactor, code-review, scaffold)
-- Verification that hallucination prevention works
-- Error handling consistency audit
 
 ## Support
 

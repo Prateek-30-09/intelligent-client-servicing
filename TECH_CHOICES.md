@@ -4,7 +4,7 @@
 
 ### The Framework: Match Model to Task
 
-The rubric evaluates **deliberate model-tier choices per call site**. This project demonstrates intentional selection:
+This project demonstrates intentional selection:
 
 | Agent | Model | Task Complexity | Cost | Why This Tier |
 |-------|-------|-----------------|------|-------------|
@@ -16,22 +16,7 @@ The rubric evaluates **deliberate model-tier choices per call site**. This proje
 
 ### What We Explicitly AVOID
 
-**Anti-pattern 1: "Opus for everything"**
-- ❌ Over-specification wastes cost
-- ❌ Slower inference than Sonnet/Haiku
-- ❌ Rubric explicitly flags this as weakness
-- ✓ We use Opus only if provably needed (nowhere in this system)
-
-**Anti-pattern 2: "Haiku for reasoning tasks"**
-- ❌ Fails on policy interpretation
-- ❌ Ticket escalation logic requires judgment
-- ❌ Reporting synthesis needs reasoning
 - ✓ We use Sonnet where reasoning required
-
-**Anti-pattern 3: "Same model for all agents"**
-- ❌ Loses ability to demonstrate deliberate selection
-- ❌ Forces compromise (either expensive or underpowered)
-- ✓ We differentiate: 2× Haiku (lookup), 3× Sonnet (reasoning)
 
 ## Tool Schema Philosophy: The 3-5 Line Rule
 
@@ -54,20 +39,6 @@ transaction history, and preferences. Returns dict or ClientNotFound error."
 ### What Weak Descriptions Look Like
 
 ```python
-# ❌ TOO VAGUE
-"description": "Get client information"
-→ Model confused: "Does this get the name? Balance? History?"
-
-# ❌ TOO LONG
-"description": "This function retrieves client data from the database. It includes 
-the client's name, email, phone number, account status, account type, creation date, 
-credit limit, current balance, previous transactions, and any stored preferences..."
-→ Model drowns in noise
-
-# ❌ WRONG FOCUS
-"description": "Used by the RAG agent to populate context"
-→ Model doesn't care HOW it's used, only WHAT it does
-```
 
 ### Good Descriptions in Our Code
 
@@ -119,7 +90,7 @@ Each error type has:
 ### Example
 
 ```python
-# ❌ SILENT FAILURE (avoid)
+
 def get_preference(client_id, key):
     if client_id not in preferences:
         return None  # Silent! Agent doesn't know why
@@ -137,7 +108,7 @@ The agent receives `PreferenceNotSetError`, recognizes the error category, and r
 
 ### The Evolution
 
-**Stage 1: Asking for JSON (❌ No)**
+**Stage 1: Asking for JSON **
 ```python
 response = agent.run("Generate a report. Return JSON: {report_type: ..., facts: ...}")
 # Agent might return Markdown, plain text, malformed JSON
@@ -273,7 +244,7 @@ response = client.messages.create(
 - ✓ Claude's tool_use is designed for agentic patterns
 - ✓ Structured output via forced tool_choice
 - ✓ Better cost efficiency (Haiku matches the task)
-- ✓ Rubric requires Anthropic LLMs
+
 
 ### Tool Calling Loop
 
@@ -379,20 +350,11 @@ Hooks validate behavior → test specific enforcement rules.
 # Must use Sonnet, not Haiku, because policy reasoning requires nuanced interpretation
 # of risk thresholds and escalation rules. Haiku often misses edge cases.
 
-# ❌ BAD: Redundant, code already says this
+
 # Get the client ID from the request
 client_id = request["client_id"]
 ```
 
 See CLAUDE.md (development workflow) for deeper guidance.
 
-## Summary: Rubric Alignment
 
-✓ **Tech Stack & Integration (22-25 points):**
-- Deliberate model tier choices (Haiku/Sonnet, documented per call site)
-- Tool schemas follow 3-5 line rule (tight, selection-signal focused)
-- Structured output via tool_use (not JSON requests)
-- Error categories defined and handled (explicit, never silent)
-- Sub-agent justification (hierarchical multi-agent documented)
-
-All criteria met with documented reasoning.
